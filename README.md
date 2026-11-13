@@ -26,7 +26,15 @@ Data Mining final project UNCC
 | Will Slate | KNIME workflow support | Workflow review and technical assistance | 7.5% |
 | Ryan | Team collaboration and project planning | Results review and Week 4 planning | 7.5% |
 
-*Week 3 effort percentages should be confirmed by the team.*
+
+### Week 4 – PCA & k-Means Clustering
+
+| Member Name | Key Responsibilities | Deliverables/Nodes Owned | Percentage Effort |
+|---|---|---|---|
+| Lily Farris | Led Week 4 and built the KNIME clustering workflow | Min-Max normalization, PCA and PCA Compute, Python Script and elbow plot, k-Means clustering, colored PCA scatter plot, and workflow annotations | 70% |
+| Will Slate | KNIME workflow support (planned) | Troubleshooting and workflow review | 15% |
+| Shreya | Documentation support (planned) | Review of annotations and written explanations | 7.5% |
+| Ryan | Analysis support (planned) | Review of clustering results | 7.5% |
 
 ## 2. Version Control & Infrastructure
 
@@ -52,25 +60,35 @@ During Week 3, our group investigated the nutritional features in the grocery in
 
 We created a Scatter Plot Matrix to visualize relationships between the selected features and used box plots to identify nutritional outliers. We also examined whether these unusual values were potential labeling errors or legitimate nutritional differences between products.
 
+### Week 4 – PCA & k-Means Clustering
+
+We used Min-Max normalization to scale Total Lipid, Sugar Total, and Protein from 0 to 1. We ran PCA and plotted PC1 against PC2. Together, the first two components explain about 80.3% of the total variance, based on the rounded eigenvalues from PCA Compute.
+
+We used a Python Script node in KNIME to run k-Means with 2 through 10 clusters on the three normalized features. We plotted the within-cluster sum of squares (WCSS) and chose k = 4 because the curve started to flatten after four clusters. We then ran k-Means with four clusters and colored the PCA scatter plot by cluster. The green and purple clusters showed the most overlap in the plot.
+
 ### Key Annotations
 
 1. Nutritional data distributions and summary statistics.
 2. Strong positive and negative correlations between nutritional features.
-3. Selection of Total Lipid, Sugar Total, and Protein for future clustering.
+3. Selection of Total Lipid, Sugar Total, and Protein for clustering.
 4. Scatter plot analysis of selected nutritional features.
 5. Identification and interpretation of nutritional outliers.
+6. Explained variance for PC1 and PC2.
+7. Elbow plot and justification for choosing k = 4.
+8. Cluster overlap in the PCA scatter plot.
 
 ### Known Limitations
 
 - Some nutritional features contain extreme outliers that may influence clustering results.
-- Nutritional features have different scales and will require normalization before clustering.
-- Low linear correlation does not necessarily mean features are completely independent.
-- Further analysis is needed to determine the optimal number of clusters and evaluate their quality.
+- Features can have nonlinear relationships even when their linear correlation is low.
+- The PCA plot captures about 80.3% of the variance, so some differences between products may be hidden in the two-dimensional view.
+- Further analysis is needed to evaluate cluster quality and see how the clusters align with grocery categories.
 
 ## 4. Group Agreement & Attestation
 
 All team members will review and confirm their contributions before the final submission.
 
+Week 2:
 | Member | Date |
 |---|---|
 | Lily Farris | 10-31-26 |
@@ -78,4 +96,18 @@ All team members will review and confirm their contributions before the final su
 | Shreya | 10-31-26 |
 | Ryan | 10-31-26 |
 
-*Week 3 contributions and final attestation will be confirmed by the group.*
+Week 3:
+| Member | Date |
+|---|---|
+| Lily Farris | 11-7-26 |
+| Will Slate | 11-7-26 |
+| Shreya | 11-7-26 |
+| Ryan | 11-7-26 |
+
+Week 4:
+| Member | Date |
+|---|---|
+| Lily Farris | 11-13-26 |
+| Will Slate | 11-13-26 |
+| Shreya | 11-13-26 |
+| Ryan | 11-13-26 |
