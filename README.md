@@ -1,3 +1,4 @@
+
 # Data_Mining_Final_Project
 Data Mining final project UNCC
 
@@ -26,15 +27,23 @@ Data Mining final project UNCC
 | Will Slate | KNIME workflow support | Workflow review and technical assistance | 7.5% |
 | Ryan | Team collaboration and project planning | Results review and Week 4 planning | 7.5% |
 
-
 ### Week 4 – PCA & k-Means Clustering
 
 | Member Name | Key Responsibilities | Deliverables/Nodes Owned | Percentage Effort |
 |---|---|---|---|
-| Lily Farris | Led Week 4 and built the KNIME clustering workflow | Min-Max normalization, PCA and PCA Compute, Python Script and elbow plot, k-Means clustering, colored PCA scatter plot, and workflow annotations | 70% |
+| Lily Farris | Led Week 4 and built the KNIME clustering workflow | Min-Max normalization, PCA and PCA Compute, elbow plot, k-Means clustering, colored scatter plot, and workflow annotations | 70% |
 | Will Slate | KNIME workflow support (planned) | Troubleshooting and workflow review | 15% |
 | Shreya | Documentation support (planned) | Review of annotations and written explanations | 7.5% |
 | Ryan | Analysis support (planned) | Review of clustering results | 7.5% |
+
+### Week 5 – Cluster Analysis & Validation
+
+| Member Name | Key Responsibilities | Deliverables/Nodes Owned | Percentage Effort |
+|---|---|---|---|
+| Ryan | Led Week 5 cluster analysis and evaluation | Cluster purity analysis, GroupBy, Bar Chart, dominant label mapping, confusion matrix, and silhouette scores | 70% |
+| Lily Farris | Project organization and documentation | Contribution log, README updates, and deliverable review | 15% |
+| Will Slate | KNIME workflow support | Troubleshooting and workflow review | 7.5% |
+| Shreya | Documentation and analysis support | Review of results and written explanations | 7.5% |
 
 ## 2. Version Control & Infrastructure
 
@@ -62,9 +71,15 @@ We created a Scatter Plot Matrix to visualize relationships between the selected
 
 ### Week 4 – PCA & k-Means Clustering
 
-We used Min-Max normalization to scale Total Lipid, Sugar Total, and Protein from 0 to 1. We ran PCA and plotted PC1 against PC2. Together, the first two components explain about 80.3% of the total variance, based on the rounded eigenvalues from PCA Compute.
+For Week 4, we built a KNIME workflow using the three features we picked in Week 3: Protein, Sugar Total, and Total Lipid. We scaled them from 0 to 1 and used PCA to make a two-dimensional plot.
 
-We used a Python Script node in KNIME to run k-Means with 2 through 10 clusters on the three normalized features. We plotted the within-cluster sum of squares (WCSS) and chose k = 4 because the curve started to flatten after four clusters. We then ran k-Means with four clusters and colored the PCA scatter plot by cluster. The green and purple clusters showed the most overlap in the plot.
+We tested k-Means with 2 through 10 clusters on the three normalized features, chose four clusters based on the elbow plot, and colored the PCA plot by cluster.
+
+### Week 5 – Cluster Analysis & Validation
+
+For Week 5, we focused on evaluating the four clusters created in Week 4. We used GroupBy and bar charts to look at which grocery categories were in each cluster.
+
+We also identified the most common category in each cluster and used those categories to create a confusion matrix. Finally, we calculated silhouette scores to see how well the clusters were separated.
 
 ### Key Annotations
 
@@ -73,22 +88,27 @@ We used a Python Script node in KNIME to run k-Means with 2 through 10 clusters 
 3. Selection of Total Lipid, Sugar Total, and Protein for clustering.
 4. Scatter plot analysis of selected nutritional features.
 5. Identification and interpretation of nutritional outliers.
-6. Explained variance for PC1 and PC2.
-7. Elbow plot and justification for choosing k = 4.
-8. Cluster overlap in the PCA scatter plot.
+6. PCA explained variance: PC1 and PC2 together explain about 80.3% of the variance.
+7. Elbow method: We chose k = 4 because WCSS decreased more slowly after four clusters.
+8. Cluster visualization: The green and purple clusters showed the most overlap in the PCA plot.
+9. Cluster purity: We compared grocery categories within each cluster to identify the most common category.
+10. Confusion matrix: We compared dominant cluster labels with the original grocery categories.
+11. Silhouette scores: The overall silhouette score was approximately 0.490.
 
 ### Known Limitations
 
 - Some nutritional features contain extreme outliers that may influence clustering results.
-- Features can have nonlinear relationships even when their linear correlation is low.
-- The PCA plot captures about 80.3% of the variance, so some differences between products may be hidden in the two-dimensional view.
-- Further analysis is needed to evaluate cluster quality and see how the clusters align with grocery categories.
+- The clusters only reflect the three nutritional features selected.
+- The two-dimensional PCA plot leaves out about 19.7% of the variance.
+- Some clusters contain several different grocery categories.
+- Some grocery items have similar nutritional values even though they belong to different categories.
 
 ## 4. Group Agreement & Attestation
 
 All team members will review and confirm their contributions before the final submission.
 
-Week 2:
+### Week 2
+
 | Member | Date |
 |---|---|
 | Lily Farris | 10-31-26 |
@@ -96,7 +116,8 @@ Week 2:
 | Shreya | 10-31-26 |
 | Ryan | 10-31-26 |
 
-Week 3:
+### Week 3
+
 | Member | Date |
 |---|---|
 | Lily Farris | 11-7-26 |
@@ -104,10 +125,20 @@ Week 3:
 | Shreya | 11-7-26 |
 | Ryan | 11-7-26 |
 
-Week 4:
+### Week 4
+
 | Member | Date |
 |---|---|
 | Lily Farris | 11-13-26 |
 | Will Slate | 11-13-26 |
 | Shreya | 11-13-26 |
 | Ryan | 11-13-26 |
+
+### Week 5
+
+| Member | Date |
+|---|---|
+| Lily Farris | 11-21-26 |
+| Will Slate | 11-21-26 |
+| Shreya | 11-21-26 |
+| Ryan | 11-21-26 |
